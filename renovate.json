@@ -32,7 +32,7 @@
       "matchManagers": ["github-actions"]
     },
     {
-      "description": "Toolchain and libraries that depend on it: one group, on approval until the upgrade in docs/PLAN.md is done. Remove dependencyDashboardApproval afterwards.",
+      "description": "Toolchain and libraries that depend on it, updated together",
       "groupName": "Android and Kotlin toolchain",
       "matchPackageNames": [
         "org.jetbrains.kotlin**",
@@ -41,13 +41,7 @@
         "androidx.**",
         "com.russhwolf:**",
         "gradle"
-      ],
-      "dependencyDashboardApproval": true
-    },
-    {
-      "description": "ksoup 0.2.x needs Kotlin 2.3+; remove this pin with the toolchain upgrade",
-      "matchPackageNames": ["com.fleeksoft.ksoup:ksoup"],
-      "allowedVersions": "<0.2.0"
+      ]
     }
   ]
 }
