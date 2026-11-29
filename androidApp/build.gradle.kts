@@ -1,18 +1,16 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+// Kotlin support is built into the Android Gradle Plugin (9.0+).
 plugins {
-    kotlin("multiplatform")
-    id("com.android.application")
-    id("org.jetbrains.compose")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
 }
 
-kotlin {
-    androidTarget()
-    sourceSets {
-        val androidMain by getting {
-            dependencies {
-                implementation(project(":shared"))
-            }
-        }
-    }
+val appVersionName = (findProperty("app.versionName") as? String) ?: "1.0.0"
+
+base {
+    // Results in PSNP-v<version>-debug.apk
+    archivesName.set("PSNP-v$appVersionName")
 }
 
 android {
@@ -20,13 +18,15 @@ android {
     namespace = "com.psnp.app"
 
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+    sourceSets["main"].kotlin.directories.add("src/androidMain/kotlin")
+    sourceSets["main"].res.directories.add("src/androidMain/res")
 
     defaultConfig {
         applicationId = "com.psnp.app"
         minSdk = (findProperty("android.minSdk") as String).toInt()
         targetSdk = (findProperty("android.targetSdk") as String).toInt()
         versionCode = (findProperty("app.versionCode") as? String)?.toInt() ?: 1
-        versionName = (findProperty("app.versionName") as? String) ?: "1.0.0"
+        versionName = appVersionName
     }
     signingConfigs {
         getByName("debug") {
@@ -43,20 +43,19 @@ android {
         }
     }
 
-    applicationVariants.all {
-        val variant = this
-        variant.outputs.all {
-            val output = this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-            val versionName = variant.versionName
-            output.outputFileName = "PSNP-v${versionName}-debug.apk"
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlin {
-        jvmToolchain(17)
+}
+
+kotlin {
+    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
+}
+
+dependencies {
+    implementation(project(":shared"))
 }

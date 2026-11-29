@@ -2,6 +2,12 @@
 
 _Written 2026-11-27._
 
+> **Status 2026-11-29: done** (Kotlin 2.4.21, Compose Multiplatform 1.12.2, AGP 9.5.3, Gradle 9.9.3, JDK 17 toolchain).
+> Verified: debug APK build, `compileKotlinIosArm64`, and profile, game and guide screens on an emulator.
+> The `iosX64` (Intel simulator) target was dropped because Compose Multiplatform no longer publishes it.
+> The iOS app was not built or run (needs macOS). The text below is the original plan.
+> Left over: deprecation warnings (`KamelImage`, `ClickableText`, auto-mirrored icons).
+
 ## Problem
 
 All open Renovate PRs fail "Build APK"; `main` was last green on 2026-04-10. Each one fails for its own reason,
