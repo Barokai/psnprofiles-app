@@ -47,14 +47,16 @@ Out of scope:
 4. **Follow the existing code style** — Kotlin official style, Compose best practices.
 5. Fill in the **PR template** when opening the PR.
 
-## Commit Messages
+## Commit Messages and PR Titles
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) style:
+Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, imperative, no trailing period, first line max 72 characters. PRs are squash-merged, so the **PR title** becomes the commit on `main`.
+
+Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, `revert`. Avoid `chore`; use it only if no other type fits.
 
 ```sh
 feat: add zoom to lightbox
 fix: table column width calculation
-chore: update ktor to 2.3.13
+build(deps): update ktor to 2.3.13
 ```
 
 ## License

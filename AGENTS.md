@@ -25,4 +25,13 @@ Fan-made Kotlin/Compose Multiplatform app that browses PSNProfiles trophy guides
 - When behavior, build steps or CI change, update `README.md` (build/CI/architecture sections) and `CONTRIBUTING.md` in the same PR.
 
 ## Git
-Branch per change, PR to `main`, squash-merge. Conventional commit style (`feat:`, `fix:`, `chore:`, `docs:`).
+Branch per change, PR to `main`, squash-merge.
+
+## Commits and pull requests
+
+- Conventional Commits: `type(scope): subject`, English, imperative, no trailing period, first line max 72 characters. The scope is optional.
+- Types: `feat` (new capability), `fix` (bug, security, runtime dependency update), `docs`, `refactor`, `perf`, `test`, `build` (toolchain, dev dependencies), `ci` (workflows, Renovate config), `style`, `revert`. Avoid `chore`; use it only if no other type fits.
+- Breaking change: `!` after the type or scope, e.g. `feat(api)!: drop v1`.
+- Dependency updates (Renovate): `fix(deps)` runtime, `build(deps)` dev dependencies and toolchain, `ci(deps)` GitHub Actions.
+- The PR title becomes the squash commit on `main`, so it follows the same format.
+- PR description: compact, 2-6 lines or bullets with what and why and how it was verified. No filler sections.
