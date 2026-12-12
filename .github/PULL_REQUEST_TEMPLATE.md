@@ -1,34 +1,11 @@
-# What does this PR do?
+<!-- PR title: Conventional Commits, max 72 chars, e.g. "fix: table column width". It becomes the commit on main. -->
 
-<!-- A short description of the change and why it's needed. -->
+## What and why
 
-## Type of change
-
-- [ ] Bug fix
-- [ ] New feature
-- [ ] UI / UX improvement
-- [ ] Performance improvement
-- [ ] Refactor / cleanup
-- [ ] Dependency update
-- [ ] Other (describe below)
+<!-- 2-6 lines or bullets. Screenshot or recording for UI changes. -->
 
 ## How was it tested?
 
-- [ ] Tested on Android device (specify model/version if relevant)
-- [ ] Tested on emulator
-- [ ] iOS tested
-- [ ] Not applicable
+<!-- Device/emulator, `./gradlew assembleDebug`, or "not applicable". -->
 
-<!-- Attach a screenshot or screen recording for any UI changes. -->
-
-## Checklist
-
-- [ ] Builds without errors (`./gradlew assembleDebug`)
-- [ ] No new lint or compile warnings introduced
-- [ ] Branch is up-to-date with `main`
-- [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) style
-- [ ] No PSNProfiles content (HTML, CSS, images) is bundled or hardcoded
-
-## Related issue
-
-<!-- Closes #... -->
+Closes #
